@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صاحب الدهليز | واجب الاستعمار البريطاني</title>
+<meta name="theme-color" content="#111827">
+<style>
+:root{--bg:#0b1220;--c:#111827;--t:#f3ead9;--m:#9aa3b2;--p:#d1a468;--a:#A67843;--ok:#46c981;--no:#ff7676;--b:#263247}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.9}
+.w{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:18px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 6px;color:var(--p)}
+button,input,textarea{font:inherit}
+.btn{background:var(--p);color:#111827;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;width:100%;margin-top:10px;font-weight:700;display:block;text-align:center;text-decoration:none}
+.btn.g{background:transparent;color:var(--p);border:1px solid var(--p)}
+input,textarea{width:100%;padding:10px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t)}
+.o{display:block;width:100%;text-align:right;background:var(--bg);color:var(--t);border:1px solid var(--b);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.o:disabled{cursor:default;color:var(--t)}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.o.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 20%,transparent)}
+.top{display:flex;justify-content:space-between;color:var(--m);font-size:14px}
+.bar{height:6px;background:var(--b);border-radius:9px;margin:8px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--a);border-radius:9px;transition:width .3s}
+.ex{margin-top:10px;padding:10px 12px;border-radius:8px;border-inline-start:4px solid var(--a);background:var(--bg);white-space:pre-line}
+.big{font-size:48px;text-align:center;font-weight:700;color:var(--p)}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);padding:10px;border-radius:10px;margin:0}
+.hd{display:flex;align-items:center;gap:12px;padding:6px 4px 14px;margin-bottom:6px;border-bottom:1px solid var(--a)}
+.hd svg{width:46px;height:46px;flex:none}
+.hd b{display:block;font-size:22px;color:var(--p);line-height:1.3}
+.hd span{color:var(--m);font-size:14px}
+footer{text-align:center;color:var(--m);font-size:13px;padding:10px 0 20px}
+.hide{display:none}
+</style></head><body><div class="w">
+<header class="hd"><svg viewBox="0 0 48 48" fill="none" stroke="#A67843" stroke-width="3" stroke-linecap="round"><path d="M7 42V22a17 17 0 0 1 34 0v20"/><path d="M15 42V24a9 9 0 0 1 18 0v18"/><path d="M3 42h42"/></svg><div><b>صاحب الدهليز</b><span>أ/ مهند مجدي · معلم التاريخ</span></div></header>
+
+<div id="home" class="card">
+<h1>واجب الاستعمار البريطاني</h1>
+<p>واجب الصف الثاني الثانوي. ١٥ سؤال اختيار من متعدد. بعد كل إجابة هتشوف الصح والتعليل. التايمر بيبدأ أول ما تدوس ابدأ.</p>
+<input id="nm" placeholder="اكتب اسمك الثلاثي" autocomplete="name">
+<button class="btn" onclick="start()">ابدأ الحل</button>
+</div>
+
+<div id="quiz" class="hide">
+<div class="top"><span id="pg"></span><span id="tm">⏱ 00:00</span></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="card"><div id="qt" style="font-weight:700"></div><div id="ops"></div>
+<div id="ex" class="ex hide"></div>
+<button id="nx" class="btn hide" onclick="next()">التالي</button></div>
+</div>
+
+<div id="res" class="card hide">
+<div class="big" id="sc"></div>
+<p style="text-align:center;margin:0" id="rt"></p>
+<a id="wa" class="btn" target="_blank" rel="noopener">ابعت النتيجة للمدرس على واتساب</a>
+<button class="btn g" onclick="navigator.clipboard.writeText(MSG)">انسخ النتيجة</button>
+<p style="color:var(--m);font-size:14px">لازم تبعت النتيجة عشان تتحسب لك.</p>
+<pre id="msg"></pre>
+</div>
+
+<div id="tch" class="hide">
+<div class="card"><h1>صفحة المدرس</h1>
+<p>الزق هنا كل رسائل الواتساب اللي جتلك (الطالب لو بعت أكتر من مرة بيتحسب آخر مرة).</p>
+<textarea id="pst" rows="8"></textarea>
+<button class="btn" onclick="rep()">اعمل التقارير</button></div>
+<div id="out"></div>
+</div>
+
+<form name="results" data-netlify="true" hidden><input type="hidden" name="form-name" value="results"><input name="name"><input name="score"><input name="total"><input name="time"><input name="wrong"><input name="line"></form>
+<footer>صاحب الدهليز · أ/ مهند مجدي</footer>
+</div>
+<script>
+const WA="201000000000"; // غيّر الرقم لرقم واتساب المدرس بالصيغة الدولية بدون +
+const AX=["سياسة بريطانيا وأهدافها","الآثار الاقتصادية","الأثر الثقافي والتعليمي","المقاومة الوطنية"];
+const Q=[
+["يبدو من تواجد إنجلترا في منطقة عدن وقناة السويس حرصها على ......",["التحكم في التجارة الدولية","استغلال الموارد الزراعية","تبادل الخبرات البحرية","القضاء على القرصنة البحرية"],0,"عدن والسويس مفاتيح الطريق للهند. اللي يتحكم فيهم يتحكم في حركة السفن والتجارة. مفيش زراعة ولا خبرات بحرية هنا، المسألة مسألة طريق.",0],
+["تتفق السيطرة غير المباشرة وأقل التكلفة مع أي من وسائل الاستعمار البريطاني؟",["بناء قواعد عسكرية","اتباع الاحتلال العسكري","عقد معاهدات سياسية","فرض سياسة الانتداب"],2,"المعاهدة ورقة بتتوقع، من غير جيوش ولا حرب. زي معاهدات الخليج مع الشيوخ. القواعد والاحتلال العسكري تكلفتهم عالية، يعني مش \"أقل تكلفة\".",0],
+["قامت بريطانيا بوضع مستشارين لها داخل أجهزة الدولة المصرية بهدف ......",["توجيه القرارات السياسية لخدمة مصالحها","تحديث الجهاز الإداري للسلطة المحلية","تحصيل أموال الضرائب المصرية","التأثير على الهوية الدينية والثقافية"],0,"الوزير مصري على الورق، لكن المستشار هو اللي بيقوله يعمل إيه. كده بريطانيا بتحكم من ورا الستار. كلمة \"تحديث\" فخ، لأن الهدف كان خدمة مصالحها هي.",0],
+["ترتب على الاحتلال البريطاني عام 1882م ......",["إعادة توجيه الاقتصاد المصري","تغيير أحوال الفلاحين إلى الأفضل","دعم سيطرة بريطانيا على عدن","دعم الاستثمارات الأجنبية في الصناعة"],0,"بعد 1882 بريطانيا وجّهت الاقتصاد المصري لزراعة القطن عشان مصانعها. الاختيار ج غلط لأن عدن اتحتلت 1839، يعني قبل مصر بأكتر من 40 سنة.",1],
+["احتلت القوات البريطانية بعض الدول العربية أثناء الحرب العالمية الأولى وأضفت الشرعية على ذلك من خلال ......",["فرض نظام الانتداب","عقد معاهدات صداقة سياسية","تحديد إطار زمني للخروج","جذب الشعوب بمشروعات اقتصادية"],0,"الانتداب هو الاسم القانوني اللي إدّته عصبة الأمم للاحتلال. يعني استعمار بغطاء رسمي، زي العراق وفلسطين.",0],
+["تكاملت الموارد العربية في خدمة الصناعة البريطانية بتوفير المواد الخام والقوى المحركة من خلال استعمارها لـ ......",["الخليج وفلسطين","مصر والعراق","السودان والخليج","مصر وفلسطين"],1,"مصر وفرت المواد الخام (القطن)، والعراق وفر القوى المحركة (النفط). الاتنين مع بعض يكملوا المطلوب.",1],
+["يرجع تأثر أبناء النخب العربية بالثقافة الإنجليزية إلى ......",["سيطرة بريطانيا على الموارد الاقتصادية","فرض بريطانيا سياسة النجلزة","التغيرات في العلاقات الاجتماعية","انتشار المدارس الأجنبية والبعثات التعليمية"],3,"ولاد النخبة اتعلموا في مدارس أجنبية وسافروا بعثات، فاتأثروا بالثقافة الإنجليزية. بريطانيا ما فرضتش النجلزة بالإجبار، وده سبب فشلها في مصر.",2],
+["يعد الهدف الرئيسي لتشجيع زراعة المحاصيل النقدية كالقطن بمصر في الربع الأخير من القرن التاسع عشر وبدايات القرن العشرين ......",["تحقيق الكفاية الذاتية","تزويد المصانع بالمواد الأولية","تطوير الزراعة المحلية","دعم دور التجار المحليين"],1,"القطن اتزرع لمصانع لانكشاير، مش لمصر. لو الهدف كفاية ذاتية كانوا شجعوا القمح والغذاء.",1],
+["تكمن الغاية الأساسية من وراء التوسع العسكري البريطاني في السودان في ......",["نشر المدارس الغربية","تنمية التجارة المحلية","تأسيس أحزاب سياسية","تأمين وجودها في مصر"],3,"السودان هو منبع النيل، ومصر والقطن بيعتمدوا على مياهه. اللي يتحكم فيه يأمّن مصر ويمنع منافسة الدول التانية.",0],
+["يتضح التناقض بين شعارات المستعمر وسياساته العملية من خلال ......",["تشجيع التجارة العابرة","إرسال البعثات التبشيرية","احترام الثقافات المحلية","تقييد الاستقلال السياسي"],3,"بريطانيا كانت بتقول إنها هتجهّز الشعوب للاستقلال (زي الانتداب)، وعمليًا كانت بتقيد الاستقلال. دي حقيقة الشعار.",0],
+["قالوا في الماضي: «التعليم في الصغر كالنقش على الحجر». اتبعت السياسة الاستعمارية هذه المقولة عندما اعتمدت لفرض سيطرتها وترسيخ وجودها على ......",["التبعية الاقتصادية","السياسات التعليمية","السيطرة العسكرية","توجيه الحكومات"],1,"المقولة عن التعليم في الصغر، يعني التأثير في الطفل من بدري. وبريطانيا ركزت على المدارس والمناهج عشان تشكل عقول الجيل الجديد.",2],
+["يتميز العمل السياسي والتنظيمي لمواجهة الاستعمار عن العمل العسكري بـ ......",["كسب تأييد الرأي العالمي","نجاحه في تحقيق الاستقلال","إفراز قيادات وطنية ميدانية","الدفاع عن استقلال البلاد"],0,"العمل السياسي زي مطالب الوفد في باريس كان بيوصل صوتنا للعالم. السلاح عمره ما كان بيكسب تعاطف دولي بنفس الطريقة. نجاح الاستقلال مشترك بين الاتنين.",3],
+["خرج حزب الوفد من رحم ثورة 1919م وكان له الفضل في ......",["تحقيق الجلاء الكامل بعد معاهدة 1936م","تفوق الجيش المصري على القوات البريطانية","قيادة مراحل التفاوض مع سلطات الاحتلال","القضاء على ديكتاتورية النظام الملكي"],2,"الوفد معناها \"وفد مفاوض\"، واسمه هو دوره: قاد المفاوضات مع بريطانيا. الجلاء الكامل جه بعد ذلك على يد ناصر 1954.",3],
+["يعد قيام الجمعيات السرية في مصر رد فعل مباشر على ......",["ضعف النفوذ الأجنبي","بطش وقمع الاحتلال","نجاح العمل السياسي","نقل الثقافة الغربية"],1,"لما الاحتلال قمع الحركة الوطنية وقفل طرق التعبير السلمي، بعض المصريين لجأوا للعمل السري زي جمعية الانتقام. الفعل المقاوم جاي من القمع.",3],
+["يستدل من نضال رشيد عالي الكيلاني في العراق على ......",["القيام بانقلاب عسكري","دعم السياسة البريطانية","المطالبة بالحكم الذاتي","رفض التبعية الاستعمارية"],3,"الكيلاني قاد حركة ضد النفوذ البريطاني في العراق. فنضاله يدل على رفض التبعية، مش مجرد حكم ذاتي ولا انقلاب.",3]
+];
+const $=id=>document.getElementById(id),L="أبجد";
+let name,i,sc,wrong,t0,tm,MSG="";
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const secs=()=>Math.floor((Date.now()-t0)/1000);
+function show(id){["home","quiz","res","tch"].forEach(x=>$(x).classList.toggle("hide",x!=id))}
+function start(){
+ name=$("nm").value.trim().replace(/[|\n]/g," ");
+ if(!name){$("nm").focus();return}
+ i=0;sc=0;wrong=[];t0=Date.now();
+ tm=setInterval(()=>$("tm").textContent="⏱ "+fmt(secs()),1000);
+ show("quiz");q();
+}
+function q(){
+ const d=Q[i];
+ $("pg").textContent="سؤال "+(i+1)+" من "+Q.length;
+ $("fill").style.width=(i/Q.length*100)+"%";
+ $("qt").textContent=d[0];
+ const bx=$("ops");bx.textContent="";
+ d[1].forEach((t,k)=>{const b=document.createElement("button");b.className="o";b.textContent=L[k]+") "+t;b.onclick=()=>pick(k);bx.append(b)});
+ $("ex").classList.add("hide");$("nx").classList.add("hide");
+}
+function pick(k){
+ const d=Q[i],bs=[...$("ops").children];
+ bs.forEach(b=>b.disabled=true);
+ bs[d[2]].classList.add("ok");
+ if(k==d[2])sc++;else{bs[k].classList.add("no");wrong.push(i+1)}
+ const e=$("ex");e.classList.remove("hide");
+ e.textContent=(k==d[2]?"✅ إجابة صحيحة\n":"❌ إجابة غلط. الإجابة الصح: "+L[d[2]]+") "+d[1][d[2]]+"\n")+"التعليل: "+d[3];
+ $("nx").textContent=i==Q.length-1?"شوف النتيجة":"التالي";
+ $("nx").classList.remove("hide");
+}
+function next(){i++;if(i<Q.length)q();else done()}
+function done(){
+ clearInterval(tm);const s=secs();
+ $("fill").style.width="100%";
+ MSG="صاحب الدهليز - أ/ مهند مجدي\nنتيجة واجب الاستعمار البريطاني\nالاسم: "+name+"\nالدرجة: "+sc+"/"+Q.length+"\nالوقت: "+fmt(s)+"\nRPT|"+name+"|"+sc+"|"+Q.length+"|"+s+"|"+wrong.join(",");
+ $("sc").textContent=sc+" / "+Q.length;
+ $("rt").textContent="الوقت: "+fmt(s);
+ $("msg").textContent=MSG;
+ $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG);
+ fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"results",name:name,score:sc,total:Q.length,time:fmt(s),wrong:wrong.join(","),line:MSG})}).catch(()=>{});
+ show("res");
+}
+function rep(){
+ const seen={};
+ [...$("pst").value.matchAll(/RPT\|([^|\n]*)\|(\d+)\|(\d+)\|(\d+)\|([\d,]*)/g)].forEach(m=>seen[m[1].trim()]=m);
+ const rows=Object.values(seen),out=$("out");out.textContent="";
+ const h=document.createElement("div");h.className="card";h.style.whiteSpace="pre-line";
+ h.textContent="عدد الطلاب اللي حلوا: "+rows.length+"\n"+rows.map(m=>m[1].trim()+" — "+m[2]+"/"+m[3]).join("\n");
+ out.append(h);
+ rows.forEach(m=>{
+  const n=m[1].trim(),s=+m[2],t=+m[3],sec=+m[4],wr=m[5]?m[5].split(",").map(Number):[];
+  const tot=[0,0,0,0],bad=[0,0,0,0];
+  Q.forEach((d,k)=>{tot[d[4]]++;if(wr.includes(k+1))bad[d[4]]++});
+  const pc=Math.round(s/t*100);
+  const lvl=pc>=90?"ممتاز":pc>=75?"جيد جدًا":pc>=60?"جيد":"يحتاج إلى متابعة";
+  const note=pc>=90?"استيعاب ممتاز للدرس.":pc>=75?"استيعاب جيد للدرس مع بعض النقاط البسيطة للمراجعة.":pc>=60?"استيعاب مقبول، ويحتاج إلى مراجعة الأجزاء المذكورة.":"استيعاب الدرس ضعيف حاليًا، ويحتاج إلى إعادة مذاكرة ومتابعة مع المدرس.";
+  const st=[],wk=[];
+  AX.forEach((a,x)=>{const r=bad[x]/tot[x];if(r<=.25)st.push(a);else if(r>=.5)wk.push(a)});
+  const txt="تقرير الطالب: "+n+"\nالواجب: الاستعمار البريطاني (الصف الثاني الثانوي)\nالدرجة: "+s+" من "+t+" ("+pc+"%) - المستوى: "+lvl+"\nزمن الحل: "+fmt(sec)+"\n"+(st.length?"نقاط القوة: "+st.join("، ")+"\n":"")+(wk.length?"يحتاج إلى مراجعة: "+wk.join("، ")+"\n":"")+note+"\nمع تحياتي،\nأ/ مهند مجدي - صاحب الدهليز";
+  const c=document.createElement("div");c.className="card";
+  const p=document.createElement("pre");p.textContent=txt;
+  const b=document.createElement("button");b.className="btn g";b.textContent="انسخ التقرير";
+  b.onclick=()=>navigator.clipboard.writeText(txt);
+  c.append(p,b);out.append(c);
+ });
+}
+function route(){if(location.hash=="#teacher")show("tch")}
+route();addEventListener("hashchange",route);
+</script></body></html>
